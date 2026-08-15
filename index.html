@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devilish Devil - 2D Trap Platformer</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <h1>DEVILISH DEVIL</h1>
+      <div class="stats-bar">
+        <div>Level: <span id="level-display">1</span></div>
+        <div>Deaths: <span id="death-display">0</span></div>
+        <div>Status: <span id="status-display" class="status-normal">NORMAL</span></div>
+      </div>
+    </header>
+
+    <canvas id="gameCanvas" width="800" height="450"></canvas>
+
+    <div class="controls-hint">
+      <p>🎮 <strong>Controls:</strong> <kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> / <kbd>→</kbd> Move | <kbd>W</kbd> / <kbd>Space</kbd> Jump | <kbd>R</kbd> Restart Level</p>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
