@@ -1,0 +1,5 @@
+import { convexAuth } from "@convex-dev/auth/server";
+
+export const { auth, signIn, signOut, redirect } = convexAuth({
+  providers: [],
+});
