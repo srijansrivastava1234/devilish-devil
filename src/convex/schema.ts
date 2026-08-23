@@ -5,7 +5,20 @@ import { authTables } from "@convex-dev/auth/server";
 export default defineSchema(
   {
     ...authTables,
-    // Add custom tables or extend tables here if required
+    scores: defineTable({
+      name: v.string(),
+      userId: v.string(),
+      deaths: v.number(),
+      clearTime: v.number(),
+      levelsCleared: v.number(),
+      timestamp: v.number(),
+    }),
+    deaths: defineTable({
+      levelIndex: v.number(),
+      x: v.number(),
+      y: v.number(),
+      timestamp: v.number(),
+    }),
   },
   { schemaValidation: false }
 );
