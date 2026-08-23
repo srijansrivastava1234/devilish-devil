@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
-import { LayoutDashboard, Gamepad2, LogOut, User, Skull, Trophy, Menu, X } from "lucide-react";
+import { LayoutDashboard, Gamepad2, LogOut, User, Skull, Trophy, Menu, X, Hammer } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 
@@ -13,6 +13,8 @@ export function Sidebar() {
   const navItems = [
     { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
     { name: "Play Game", path: "/play", icon: Gamepad2 },
+    { name: "Leaderboard", path: "/leaderboard", icon: Trophy },
+    { name: "Level Editor", path: "/editor", icon: Hammer },
   ];
 
   const handleSignOut = async () => {
@@ -43,6 +45,11 @@ export function Sidebar() {
               <p className="text-xs text-devil-muted truncate">
                 {user.anonymous ? "Guest Account" : user.email}
               </p>
+              {user.stats.equippedSkin && (
+                <span className="inline-block mt-1.5 text-[8px] uppercase tracking-wider bg-devil-red/10 text-devil-red px-1.5 py-0.5 rounded font-press-start">
+                  🎭 {user.stats.equippedSkin}
+                </span>
+              )}
             </div>
           </div>
 

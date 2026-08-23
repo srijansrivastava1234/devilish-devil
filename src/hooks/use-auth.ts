@@ -5,6 +5,8 @@ export interface UserStats {
   gamesPlayed: number;
   levelsCleared: number;
   highScore: number; // time in ms, or 0
+  unlockedSkins: string[];
+  equippedSkin: string;
 }
 
 export interface User {
@@ -30,6 +32,13 @@ export function useAuth() {
       const storedUser = localStorage.getItem(AUTH_USER_KEY);
       if (storedUser) {
         const parsed = JSON.parse(storedUser) as User;
+        // Inject fallback skin settings if missing
+        if (!parsed.stats.unlockedSkins) {
+          parsed.stats.unlockedSkins = ["devil"];
+        }
+        if (!parsed.stats.equippedSkin) {
+          parsed.stats.equippedSkin = "devil";
+        }
         setUser(parsed);
         setIsAuthenticated(true);
       }
@@ -59,6 +68,8 @@ export function useAuth() {
           gamesPlayed: 0,
           levelsCleared: 0,
           highScore: 0,
+          unlockedSkins: ["devil"],
+          equippedSkin: "devil",
         },
       };
     } else {
@@ -74,6 +85,12 @@ export function useAuth() {
       
       if (allUsers[email]) {
         loggedInUser = allUsers[email];
+        if (!loggedInUser.stats.unlockedSkins) {
+          loggedInUser.stats.unlockedSkins = ["devil"];
+        }
+        if (!loggedInUser.stats.equippedSkin) {
+          loggedInUser.stats.equippedSkin = "devil";
+        }
       } else {
         const userId = "user_" + Math.random().toString(36).substr(2, 9);
         loggedInUser = {
@@ -86,6 +103,8 @@ export function useAuth() {
             gamesPlayed: 0,
             levelsCleared: 0,
             highScore: 0,
+            unlockedSkins: ["devil"],
+            equippedSkin: "devil",
           },
         };
         allUsers[email] = loggedInUser;
